@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>ABZO Style</title>
+<style>
+body {font-family:Arial; background:#f4f4f4; margin:0;}
+header {background:#000; color:#fff; padding:20px; text-align:center;}
+.products {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; padding:20px;}
+.card {
+  background:#fff; border-radius:10px; padding:15px; text-align:center;
+}
+.card img {width:100%; height:220px; object-fit:cover; border-radius:10px;}
+select, input, textarea, button {
+  width:100%; padding:8px; margin-top:8px;
+}
+button {
+  background:#000; color:#fff; border:none; cursor:pointer;
+}
+footer {text-align:center; padding:15px; font-size:14px;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ABZO Style</h1>
+  <p>Streetwear & Football Wear 🇲🇦</p>
+</header>
+
+<div class="products">
+
+<!-- HOODIE -->
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38" alt="Hoodie">
+  <h3>Hoodie</h3>
+  <form onsubmit="sendOrder('Hoodie',this);return false;">
+    <select name="taille">
+      <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+    </select>
+    <select name="prix">
+      <option>250</option><option>300</option>
+    </select>
+    <input name="nom" placeholder="Nom complet" required>
+    <input name="tel" placeholder="Téléphone" required>
+    <textarea name="adresse" placeholder="Adresse de livraison" required></textarea>
+    <button>Commander</button>
+  </form>
+</div>
+
+<!-- JEANS -->
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1542272604-787c3835535d" alt="Jeans">
+  <h3>Jeans Pantalon</h3>
+  <form onsubmit="sendOrder('Jeans Pantalon',this);return false;">
+    <select name="taille">
+      <option>38</option><option>40</option><option>42</option><option>44</option>
+    </select>
+    <select name="prix">
+      <option>200</option><option>250</option>
+    </select>
+    <input name="nom" placeholder="Nom complet" required>
+    <input name="tel" placeholder="Téléphone" required>
+    <textarea name="adresse" placeholder="Adresse de livraison" required></textarea>
+    <button>Commander</button>
+  </form>
+</div>
+
+<!-- TSHIRT -->
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="Tshirt">
+  <h3>T-Shirt</h3>
+  <form onsubmit="sendOrder('T-Shirt',this);return false;">
+    <select name="taille">
+      <option>S</option><option>M</option><option>L</option><option>XL</option>
+    </select>
+    <select name="prix">
+      <option>100</option><option>150</option>
+    </select>
+    <input name="nom" placeholder="Nom complet" required>
+    <input name="tel" placeholder="Téléphone" required>
+    <textarea name="adresse" placeholder="Adresse de livraison" required></textarea>
+    <button>Commander</button>
+  </form>
+</div>
+
+<!-- FOOTBALL -->
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1" alt="Football">
+  <h3>T-Shirt Football</h3>
+  <form onsubmit="sendOrder('T-Shirt Football',this);return false;">
+    <select name="taille">
+      <option>S</option><option>M</option><option>L</option><option>XL</option>
+    </select>
+    <select name="prix">
+      <option>150</option><option>200</option>
+    </select>
+    <input name="nom" placeholder="Nom complet" required>
+    <input name="tel" placeholder="Téléphone" required>
+    <textarea name="adresse" placeholder="Adresse de livraison" required></textarea>
+    <button>Commander</button>
+  </form>
+</div>
+
+<!-- CASQUETTE -->
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Casquette">
+  <h3>Casquette</h3>
+  <form onsubmit="sendOrder('Casquette',this);return false;">
+    <select name="prix">
+      <option>100</option><option>150</option>
+    </select>
+    <input name="nom" placeholder="Nom complet" required>
+    <input name="tel" placeholder="Téléphone" required>
+    <textarea name="adresse" placeholder="Adresse de livraison" required></textarea>
+    <button>Commander</button>
+  </form>
+</div>
+
+</div>
+
+<footer>
+© 2026 ABZO Style
+</footer>
+
+<script>
+function sendOrder(produit,form){
+  var msg =
+  "Commande ABZO Style%0A"+
+  "Produit: "+produit+"%0A"+
+  "Taille: "+(form.taille?.value || "Unique")+"%0A"+
+  "Prix: "+form.prix.value+" DH%0A"+
+  "Nom: "+form.nom.value+"%0A"+
+  "Téléphone: "+form.tel.value+"%0A"+
+  "Adresse: "+form.adresse.value;
+
+  window.open("https://wa.me/212768754602?text="+msg,"_blank");
+}
+</script>
+
+</body>
+  </html>
